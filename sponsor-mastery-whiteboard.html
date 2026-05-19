@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YouTube Sponsor Mastery &mdash; Cowork Live Whiteboard</title>
+<!--
+  =======================================================================
+  IMPORTANT: Replace https://base44.com with your Base44 AFFILIATE LINK
+  in the 2 spots below (search for "base44.com" in this file).
+  =======================================================================
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #11111a;
+    --bg3: #161622;
+    --bg4: #1d1d2c;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text: #ecedf3;
+    --muted: #9598a8;
+    --muted2: #6b6e7e;
+    --accent: #6366f1;
+    --accent2: #8b8ff5;
+    --accent-glow: rgba(99,102,241,0.18);
+    --green: #22c98a;
+    --green-bg: rgba(34,201,138,0.13);
+    --red: #ff5f6d;
+    --red-bg: rgba(255,95,109,0.13);
+    --gold: #f5a623;
+    --gold-bg: rgba(245,166,35,0.13);
+    --cyan: #4fa8e8;
+    --cyan-bg: rgba(79,168,232,0.13);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(ellipse 800px 600px at 15% 0%, rgba(99,102,241,0.10), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 85% 30%, rgba(139,143,245,0.07), transparent 60%),
+      radial-gradient(ellipse 600px 400px at 50% 100%, rgba(99,102,241,0.06), transparent 60%);
+    background-attachment: fixed;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .container { max-width: 1200px; margin: 0 auto; padding: 50px 32px 100px; position: relative; z-index: 2; }
+  .header { margin-bottom: 70px; padding-bottom: 36px; border-bottom: 1px solid var(--border); position: relative; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent-glow); color: var(--accent2);
+    padding: 7px 14px; border-radius: 30px;
+    font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
+    border: 1px solid rgba(99,102,241,0.25); margin-bottom: 22px;
+  }
+  .badge-dot { width: 7px; height: 7px; background: var(--accent2); border-radius: 50%; box-shadow: 0 0 10px var(--accent2); animation: pulse 1.8s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.8); } }
+  h1 { font-family: 'Syne', sans-serif; font-size: clamp(38px, 6vw, 68px); font-weight: 800; line-height: 1.05; letter-spacing: -1.5px; margin-bottom: 18px; }
+  h1 .grad { background: linear-gradient(135deg, #6366f1 0%, #8b8ff5 50%, #c4c6f8 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .subtitle { font-size: 19px; color: var(--muted); max-width: 720px; line-height: 1.55; }
+  .header-meta { display: flex; gap: 28px; margin-top: 28px; flex-wrap: wrap; font-size: 13px; color: var(--muted2); }
+  .header-meta span { display: flex; align-items: center; gap: 7px; }
+  .header-meta b { color: var(--text); font-weight: 500; }
+  .section { margin-bottom: 90px; }
+  .section-num { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--accent2); letter-spacing: 2px; margin-bottom: 14px; }
+  .section-title { font-family: 'Syne', sans-serif; font-size: clamp(30px, 4vw, 44px); font-weight: 700; line-height: 1.1; letter-spacing: -0.8px; margin-bottom: 18px; }
+  .section-intro { font-size: 17px; color: var(--muted); max-width: 760px; margin-bottom: 36px; line-height: 1.6; }
+  .comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 40px; }
+  .comp-card { padding: 26px 28px; border-radius: 16px; border: 1px solid var(--border); }
+  .comp-card.bad { background: linear-gradient(135deg, rgba(255,95,109,0.08), rgba(255,95,109,0.02)); border-color: rgba(255,95,109,0.18); }
+  .comp-card.good { background: linear-gradient(135deg, rgba(34,201,138,0.08), rgba(99,102,241,0.06)); border-color: rgba(34,201,138,0.20); }
+  .comp-label { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; padding: 4px 9px; border-radius: 5px; margin-bottom: 14px; }
+  .comp-label.bad { background: var(--red-bg); color: var(--red); }
+  .comp-label.good { background: var(--green-bg); color: var(--green); }
+  .comp-title { font-family: 'Syne', sans-serif; font-size: 19px; font-weight: 600; margin-bottom: 12px; }
+  .comp-list { list-style: none; padding: 0; }
+  .comp-list li { font-size: 14.5px; color: var(--muted); padding: 7px 0; padding-left: 22px; position: relative; line-height: 1.5; }
+  .comp-list.bad li::before { content: '\00d7'; position: absolute; left: 0; top: 5px; color: var(--red); font-weight: 700; font-size: 18px; }
+  .comp-list.good li::before { content: '\2713'; position: absolute; left: 0; top: 8px; color: var(--green); font-weight: 700; font-size: 13px; }
+  .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 30px 0 40px; }
+  .stat { background: var(--bg3); border: 1px solid var(--border); border-radius: 12px; padding: 22px 18px; text-align: center; }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 38px; font-weight: 700; background: linear-gradient(135deg, #6366f1, #8b8ff5); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; line-height: 1; margin-bottom: 8px; }
+  .stat-label { font-size: 12px; color: var(--muted2); letter-spacing: 0.5px; }
+  .steps-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 30px 0; }
+  .step { background: var(--bg3); border: 1px solid var(--border); border-radius: 12px; padding: 22px 20px; position: relative; }
+  .step-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent2); margin-bottom: 10px; letter-spacing: 1px; }
+  .step-icon { width: 40px; height: 40px; background: var(--accent-glow); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 14px; }
+  .step-title { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  .step-desc { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+  .step-tag { display: inline-block; margin-top: 12px; font-size: 10px; font-weight: 600; color: var(--green); background: var(--green-bg); padding: 3px 8px; border-radius: 4px; letter-spacing: 0.5px; }
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 30px 0; }
+  .feat { background: var(--bg3); border: 1px solid var(--border); border-radius: 14px; padding: 26px; transition: all 0.25s ease; }
+  .feat:hover { border-color: rgba(99,102,241,0.3); transform: translateY(-2px); }
+  .feat-emoji { font-size: 32px; margin-bottom: 16px; display: block; }
+  .feat-title { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 600; margin-bottom: 10px; }
+  .feat-desc { font-size: 14px; color: var(--muted); line-height: 1.55; }
+  .base44-card { background: linear-gradient(135deg, rgba(99,102,241,0.10), rgba(139,143,245,0.04)); border: 1px solid rgba(99,102,241,0.25); border-radius: 20px; padding: 38px; margin: 40px 0; position: relative; overflow: hidden; }
+  .base44-card::before { content: ''; position: absolute; top: -50%; right: -10%; width: 400px; height: 400px; background: radial-gradient(circle, rgba(99,102,241,0.12), transparent 70%); pointer-events: none; }
+  .base44-tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; color: var(--accent2); background: rgba(99,102,241,0.15); padding: 5px 11px; border-radius: 5px; margin-bottom: 16px; }
+  .base44-title { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 700; line-height: 1.15; margin-bottom: 12px; position: relative; z-index: 2; }
+  .base44-sub { font-size: 16px; color: var(--muted); margin-bottom: 24px; line-height: 1.55; position: relative; z-index: 2; }
+  .base44-cta { display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(135deg, #6366f1, #8b8ff5); color: white; padding: 13px 22px; border-radius: 10px; font-weight: 600; text-decoration: none; font-size: 15px; box-shadow: 0 8px 24px rgba(99,102,241,0.25); transition: all 0.2s ease; position: relative; z-index: 2; }
+  .base44-cta:hover { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(99,102,241,0.35); }
+  .checklist { background: var(--bg3); border: 1px solid var(--border); border-radius: 14px; padding: 28px 30px; margin: 30px 0; }
+  .checklist-title { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 600; margin-bottom: 18px; color: var(--accent2); text-transform: uppercase; letter-spacing: 1px; }
+  .checklist ul { list-style: none; padding: 0; }
+  .checklist li { padding: 11px 0; padding-left: 32px; border-bottom: 1px solid var(--border); font-size: 14.5px; color: var(--text); position: relative; line-height: 1.5; }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li::before { content: ''; position: absolute; left: 0; top: 16px; width: 18px; height: 18px; border: 1.5px solid var(--accent); border-radius: 4px; background: rgba(99,102,241,0.08); }
+  .checklist li::after { content: '\2713'; position: absolute; left: 4px; top: 12px; color: var(--accent2); font-size: 13px; font-weight: 700; }
+  .checklist li b { color: var(--accent2); font-weight: 600; }
+  .checklist li span.muted { color: var(--muted); font-size: 13px; display: block; margin-top: 3px; }
+  .prompt-box { background: var(--bg3); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 14px; overflow: hidden; transition: border-color 0.2s ease; }
+  .prompt-box.open { border-color: rgba(99,102,241,0.3); }
+  .prompt-header { display: flex; align-items: center; justify-content: space-between; padding: 18px 24px; cursor: pointer; user-select: none; gap: 16px; }
+  .prompt-header:hover { background: rgba(255,255,255,0.015); }
+  .prompt-header-left { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 0; }
+  .prompt-tag { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; color: var(--accent2); background: var(--accent-glow); padding: 4px 8px; border-radius: 5px; letter-spacing: 1px; flex-shrink: 0; }
+  .prompt-title { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 600; flex: 1; min-width: 0; }
+  .prompt-chevron { color: var(--muted2); font-size: 18px; transition: transform 0.25s ease; flex-shrink: 0; }
+  .prompt-box.open .prompt-chevron { transform: rotate(180deg); color: var(--accent2); }
+  .prompt-body { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+  .prompt-box.open .prompt-body { max-height: 3000px; }
+  .prompt-inner { padding: 0 24px 22px; border-top: 1px solid var(--border); }
+  .prompt-desc { font-size: 14px; color: var(--muted); padding: 16px 0 14px; line-height: 1.55; }
+  .prompt-code { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px 18px 20px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.65; color: #d4d5e0; white-space: pre-wrap; word-wrap: break-word; position: relative; }
+  .template { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; font-family: 'Inter', sans-serif; font-size: 13.5px; line-height: 1.7; color: #d4d5e0; position: relative; white-space: pre-wrap; }
+  .copy-btn { position: absolute; top: 12px; right: 12px; background: var(--bg3); border: 1px solid var(--border2); color: var(--muted); padding: 6px 11px; border-radius: 6px; font-size: 11px; font-weight: 500; cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.2s ease; z-index: 5; }
+  .copy-btn:hover { background: var(--accent); color: white; border-color: var(--accent); }
+  .copy-btn.copied { background: var(--green); color: white; border-color: var(--green); }
+  .protip { background: linear-gradient(135deg, rgba(245,166,35,0.08), rgba(245,166,35,0.02)); border: 1px solid rgba(245,166,35,0.22); border-left: 3px solid var(--gold); border-radius: 12px; padding: 22px 26px; margin: 26px 0; display: flex; gap: 16px; align-items: flex-start; }
+  .protip-icon { font-size: 22px; flex-shrink: 0; line-height: 1; padding-top: 2px; }
+  .protip-content { flex: 1; }
+  .protip-label { font-size: 11px; font-weight: 700; color: var(--gold); letter-spacing: 1.5px; margin-bottom: 6px; display: block; }
+  .protip-text { font-size: 14.5px; line-height: 1.6; color: var(--text); }
+  .protip-text b { color: var(--gold); font-weight: 600; }
+  .rate-table { background: var(--bg3); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin: 30px 0; }
+  .rate-row { display: grid; grid-template-columns: 1fr 1fr 1fr 1.2fr; padding: 16px 22px; border-bottom: 1px solid var(--border); align-items: center; font-size: 14px; }
+  .rate-row:last-child { border-bottom: none; }
+  .rate-row.head { background: var(--bg4); font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+  .rate-row b { font-family: 'Syne', sans-serif; font-weight: 600; color: var(--accent2); }
+  .obj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 26px 0; }
+  .obj { background: var(--bg3); border: 1px solid var(--border); border-radius: 12px; padding: 22px 24px; }
+  .obj-q { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 600; color: var(--red); margin-bottom: 10px; line-height: 1.35; }
+  .obj-q::before { content: '\201c'; }
+  .obj-q::after { content: '\201d'; }
+  .obj-a { font-size: 14px; color: var(--text); line-height: 1.55; }
+  .obj-a b { color: var(--accent2); font-weight: 600; }
+  .mission { background: linear-gradient(135deg, rgba(99,102,241,0.12), rgba(34,201,138,0.06)); border: 1px solid rgba(99,102,241,0.22); border-radius: 20px; padding: 50px 44px; text-align: center; margin-top: 70px; position: relative; overflow: hidden; }
+  .mission::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 30% 40%, rgba(99,102,241,0.15), transparent 60%); pointer-events: none; }
+  .mission-title { font-family: 'Syne', sans-serif; font-size: clamp(26px, 3.5vw, 36px); font-weight: 700; margin-bottom: 14px; line-height: 1.15; position: relative; z-index: 2; }
+  .mission-text { font-size: 16.5px; color: var(--muted); max-width: 640px; margin: 0 auto 30px; line-height: 1.6; position: relative; z-index: 2; }
+  @media (max-width: 900px) {
+    .container { padding: 36px 22px 70px; }
+    .comparison { grid-template-columns: 1fr; }
+    .steps-row { grid-template-columns: 1fr 1fr; }
+    .features { grid-template-columns: 1fr; }
+    .stats-row { grid-template-columns: 1fr 1fr; }
+    .obj-grid { grid-template-columns: 1fr; }
+    .rate-row { grid-template-columns: 1fr 1fr; font-size: 12.5px; padding: 14px 16px; gap: 8px; }
+    .rate-row.head { display: none; }
+    .rate-row > div::before { content: attr(data-label); display: block; font-size: 10px; color: var(--muted2); letter-spacing: 1px; margin-bottom: 3px; }
+    .base44-card { padding: 28px 24px; }
+    .mission { padding: 36px 26px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="badge">
+      <span class="badge-dot"></span>
+      Cowork Live Whiteboard &middot; Sponsor Mastery
+    </div>
+    <h1>Land Your First<br><span class="grad">$5K Sponsor Deal</span><br>Without Begging.</h1>
+    <p class="subtitle">The exact system for turning a YouTube channel into a sponsor magnet &mdash; even with under 10K subscribers. Built around the one asset 99% of creators are missing: a real website that makes brands take you seriously.</p>
+    <div class="header-meta">
+      <span>&#128205; <b>Coaching Module:</b> Sponsor Outreach</span>
+      <span>&#127919; <b>Outcome:</b> First paid brand deal in 30 days</span>
+      <span>&#9889; <b>Tool Stack:</b> Base44 + Claude + Gmail</span>
+    </div>
+  </div>
+
+  <!-- SECTION 01 -->
+  <div class="section">
+    <div class="section-num">01 / THE WAKE-UP</div>
+    <h2 class="section-title">AdSense is dying. Sponsors are how creators get paid in 2026.</h2>
+    <p class="section-intro">Top creators now earn 5&ndash;10&times; more from sponsorships than ad revenue. The window is wide open for small channels &mdash; brands have figured out that a 10K-sub channel with 6% engagement converts way better than a 100K channel with 0.5%. The only thing keeping you out is positioning.</p>
+
+    <div class="stats-row">
+      <div class="stat"><div class="stat-num">5&ndash;10&times;</div><div class="stat-label">More than AdSense</div></div>
+      <div class="stat"><div class="stat-num">1K+</div><div class="stat-label">Subs needed (not 100K)</div></div>
+      <div class="stat"><div class="stat-num">68%</div><div class="stat-label">Of deals start with direct outreach</div></div>
+      <div class="stat"><div class="stat-num">2&ndash;6</div><div class="stat-label">Weeks to first deal</div></div>
+    </div>
+
+    <div class="comparison">
+      <div class="comp-card bad">
+        <div class="comp-label bad">THE WRONG WAY</div>
+        <div class="comp-title">Waiting for brands to find you</div>
+        <ul class="comp-list bad">
+          <li>"sponsor@channel.com" in your bio with nothing else</li>
+          <li>No website, no media kit, no rate card</li>
+          <li>Pitching from a Gmail address with no context</li>
+          <li>Sending 200 generic templates and hoping</li>
+          <li>Leading with subscriber count instead of audience match</li>
+        </ul>
+      </div>
+      <div class="comp-card good">
+        <div class="comp-label good">THE COWORK WAY</div>
+        <div class="comp-title">Pitching like an agency would</div>
+        <ul class="comp-list good">
+          <li>A real website that loads instantly with your stats</li>
+          <li>Media kit, rate card, and case studies in one place</li>
+          <li>Personalized cold emails referencing the brand's recent moves</li>
+          <li>20 well-researched pitches &rarr; 1 deal closed</li>
+          <li>Leading with audience demos + engagement, not raw subs</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 02 -->
+  <div class="section">
+    <div class="section-num">02 / THE UNFAIR ADVANTAGE</div>
+    <h2 class="section-title">Why a website is the single biggest unlock.</h2>
+    <p class="section-intro">When a brand manager gets your pitch, the first thing they do is Google you. If they land on your channel, they have to dig through your videos. If they land on your website, the deal is half-closed before you ever get on a call. A website does four things a PDF media kit never will.</p>
+
+    <div class="features">
+      <div class="feat"><span class="feat-emoji">&#127919;</span><div class="feat-title">Instant Credibility</div><div class="feat-desc">Brands assume creators without websites are amateurs. A clean URL puts you in the top 5% before you say a word.</div></div>
+      <div class="feat"><span class="feat-emoji">&#128202;</span><div class="feat-title">Live Stats, Always Current</div><div class="feat-desc">A PDF media kit is outdated the day you send it. A website pulls fresh numbers and embeds your latest videos automatically.</div></div>
+      <div class="feat"><span class="feat-emoji">&#128231;</span><div class="feat-title">One Link in Every Email</div><div class="feat-desc">Instead of attaching 4 files to a cold email (which trips spam filters), you drop one link. Brands click it. Spam folders don't.</div></div>
+      <div class="feat"><span class="feat-emoji">&#128188;</span><div class="feat-title">Inbound Channel</div><div class="feat-desc">Once it's indexed, brands searching "YouTube creator + [your niche]" can actually find you. Your website earns deals while you sleep.</div></div>
+      <div class="feat"><span class="feat-emoji">&#128176;</span><div class="feat-title">Justifies Higher Rates</div><div class="feat-desc">A creator with a real website can charge 2&ndash;3&times; more than the same creator without one. Same audience, different perception.</div></div>
+      <div class="feat"><span class="feat-emoji">&#128257;</span><div class="feat-title">Repurpose Forever</div><div class="feat-desc">Use it for sponsors, agency outreach, YouTube's BrandConnect, podcast bookings, speaking gigs, affiliate applications. One asset. Endless leverage.</div></div>
+    </div>
+
+    <div class="protip">
+      <div class="protip-icon">&#128161;</div>
+      <div class="protip-content">
+        <span class="protip-label">JUSTIN'S TAKE</span>
+        <div class="protip-text">Your YouTube channel is your <b>product</b>. Your website is your <b>storefront</b>. Right now most creators are trying to sell a product with no storefront &mdash; they're handing brands a parking lot and expecting a sale. Fix this in one afternoon and the whole game changes.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 03 -->
+  <div class="section">
+    <div class="section-num">03 / BUILD THE STOREFRONT</div>
+    <h2 class="section-title">Ship a sponsor-ready website in 30 minutes flat.</h2>
+    <p class="section-intro">We're using Base44 &mdash; an AI website builder Wix bought for $80M. You type what you want in plain English, and it builds the entire site (frontend, hosting, the works) in under a minute. Free plan to start. We'll demo this live.</p>
+
+    <div class="base44-card">
+      <div class="base44-tag">RECOMMENDED TOOL</div>
+      <h3 class="base44-title">Base44 &mdash; describe it, ship it, share it.</h3>
+      <p class="base44-sub">Built specifically for non-technical people. No drag-and-drop, no templates to wrestle with &mdash; you just tell it what you want and refine in chat. Includes free hosting and a free domain. We'll build yours live on the call.</p>
+      <a href="https://base44.pxf.io/c/3794883/2477538/25619?subId1=justin&trafcat=hp" class="base44-cta" id="base44-link" target="_blank" rel="noopener">
+        Start Building Free &rarr;
+      </a>
+      <p style="font-size:12px; color:var(--muted2); margin-top:14px; position:relative; z-index:2;">
+        Free plan available &middot; No credit card required &middot; Live in under 60 seconds
+      </p>
+    </div>
+
+    <h3 style="font-family:'Syne',sans-serif; font-size:20px; font-weight:600; margin: 36px 0 18px;">The 4-Step Build</h3>
+
+    <div class="steps-row">
+      <div class="step">
+        <div class="step-num">STEP 01</div>
+        <div class="step-icon">&#129504;</div>
+        <div class="step-title">Sign Up + Prompt</div>
+        <div class="step-desc">Create your free account. Paste in the master prompt (below) describing your sponsor site.</div>
+        <span class="step-tag">2 MINUTES</span>
+      </div>
+      <div class="step">
+        <div class="step-num">STEP 02</div>
+        <div class="step-icon">&#9889;</div>
+        <div class="step-title">Let AI Build It</div>
+        <div class="step-desc">Base44 generates the full site live &mdash; pages, layout, copy, embedded video sections.</div>
+        <span class="step-tag">~60 SECONDS</span>
+      </div>
+      <div class="step">
+        <div class="step-num">STEP 03</div>
+        <div class="step-icon">&#9999;</div>
+        <div class="step-title">Refine in Chat</div>
+        <div class="step-desc">Tell it to swap in your stats, your channel name, your YouTube embeds, your colors.</div>
+        <span class="step-tag">~15 MINUTES</span>
+      </div>
+      <div class="step">
+        <div class="step-num">STEP 04</div>
+        <div class="step-icon">&#128640;</div>
+        <div class="step-title">Publish + Share</div>
+        <div class="step-desc">Click publish. Grab the live URL. Drop it in every cold email starting today.</div>
+        <span class="step-tag">INSTANT</span>
+      </div>
+    </div>
+
+    <div class="checklist">
+      <div class="checklist-title">&rarr; What every sponsor page MUST include</div>
+      <ul>
+        <li><b>Hero Section</b> &mdash; Your name, your niche, and one-line value prop. <span class="muted">Example: "I help 9-to-5 workers escape with faceless YouTube channels. 47K subs. 2.1M views/month."</span></li>
+        <li><b>Channel Stats Block</b> &mdash; Subs, monthly views, watch time, engagement rate, audience age/gender split.</li>
+        <li><b>Audience Demographics</b> &mdash; Top 5 countries, gender breakdown, age range. Pulled from YouTube Studio.</li>
+        <li><b>Sponsored Video Examples</b> &mdash; Embed 2&ndash;3 of your best videos. If you've done sponsors before, show those.</li>
+        <li><b>Sponsorship Packages</b> &mdash; Dedicated video, 60-sec integration, 30-sec mention, shorts series. With prices.</li>
+        <li><b>Case Studies / Past Brand Wins</b> &mdash; Even one matters. If zero yet, swap in "viral video performance" with view counts.</li>
+        <li><b>Testimonials</b> &mdash; From brands OR from viewers. "Best channel in the space" beats nothing.</li>
+        <li><b>Contact CTA</b> &mdash; Big button. Email + Calendly link. Make it impossible to miss.</li>
+      </ul>
+    </div>
+
+    
+    <div class="prompt-box">
+      <div class="prompt-header" onclick="togglePrompt(this)">
+        <div class="prompt-header-left">
+          <span class="prompt-tag">BASE44</span>
+          <span class="prompt-title">Master Build Prompt &mdash; paste this to generate your sponsor site</span>
+        </div>
+        <span class="prompt-chevron">&#9662;</span>
+      </div>
+      <div class="prompt-body">
+        <div class="prompt-inner">
+          <div class="prompt-desc">Drop this into Base44 the moment you sign up. It generates the full sponsor site structure in one shot &mdash; replace the bracketed parts with your channel info before pasting.</div>
+          <div class="prompt-code">Build me a professional sponsorship website for my YouTube channel called [CHANNEL NAME]. The site is designed to attract brand sponsors and should feel premium, modern, and confident — like an agency, not an amateur creator.
+
+Niche: [YOUR NICHE]
+Subscribers: [#]
+Monthly views: [#]
+Audience: [primary demo — e.g. men 25-45, US, fitness-interested]
+
+PAGES TO BUILD:
+
+1. HOMEPAGE / HERO
+   - Big bold headline with my name and one-sentence value prop
+   - Stats bar: subscribers, monthly views, watch hours, engagement rate
+   - One CTA button: "Book a Sponsorship Call"
+   - Sub-CTA: "Download Media Kit"
+
+2. ABOUT ME / THE CHANNEL
+   - Short bio (2-3 paragraphs) — make me sound like a credible authority
+   - Why my channel converts for brands
+   - Content style and posting cadence
+
+3. AUDIENCE DEMOGRAPHICS
+   - Visual breakdown: age, gender, top countries, top interests
+   - Clean charts/bars
+   - Emphasize how engaged my audience is
+
+4. SPONSORED CONTENT EXAMPLES
+   - Grid of 4-6 video thumbnails with YouTube embeds
+   - Each with view count and key result
+
+5. SPONSORSHIP PACKAGES
+   - 3 tiers as pricing cards:
+     * Quick Mention (30 sec): starting at $[X]
+     * Integrated Segment (60-90 sec): starting at $[X]
+     * Dedicated Video: starting at $[X]
+   - Each with what's included
+
+6. PAST BRAND PARTNERS or "RECENT WINS"
+   - Logo wall or video case study
+
+7. CONTACT
+   - Form + email + Calendly embed
+   - CTA: "Let's talk — I respond within 24 hours"
+
+DESIGN DIRECTION:
+- Dark theme, premium feel
+- One bold accent color (suggest: deep red or electric blue)
+- Modern sans-serif body, distinctive display font for headers
+- Lots of negative space
+- Mobile-responsive
+
+Make it feel like a $10K/month creator made it, even before I am one.<button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+        </div>
+      </div>
+    </div>
+    
+
+    
+    <div class="prompt-box">
+      <div class="prompt-header" onclick="togglePrompt(this)">
+        <div class="prompt-header-left">
+          <span class="prompt-tag">BASE44</span>
+          <span class="prompt-title">Refinement prompts &mdash; chat with Base44 after the first build</span>
+        </div>
+        <span class="prompt-chevron">&#9662;</span>
+      </div>
+      <div class="prompt-body">
+        <div class="prompt-inner">
+          <div class="prompt-desc">After Base44 spits out the first version, use these one at a time to dial it in. Paste them into the chat panel inside your project.</div>
+          <div class="prompt-code">// Branding
+"Change the accent color to deep red (#c41e3a) and make the headers a serif font like Playfair Display for more authority feel."
+
+// Stats accuracy
+"Update the stats section: subscribers = 47,200, monthly views = 2.1M, engagement rate = 5.8%, watch time hours = 180,000."
+
+// Video embeds
+"In the sponsored content section, replace the placeholder videos with these YouTube embeds: [paste URLs]"
+
+// Pricing
+"Update the sponsorship packages to: Quick Mention $750, Integrated Segment $2,500, Dedicated Video $5,000. Add a 'Most Popular' badge to Integrated Segment."
+
+// Social proof
+"Add a testimonials section above contact with 3 quotes from viewers. Use placeholder names like 'Mike R.' 'Sarah K.' 'Jamal T.'"
+
+// Tone tightening
+"Rewrite all the copy to sound more confident and less corporate. Cut filler words. Make it sound like a busy creator who knows their worth."
+
+// Mobile check
+"Show me the mobile view and fix anything that breaks on smaller screens."
+
+// Footer
+"Add a footer with my email, social links (YouTube, Instagram, TikTok), and a small copyright line." <button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+        </div>
+      </div>
+    </div>
+    
+
+    <div class="protip">
+      <div class="protip-icon">&#9889;</div>
+      <div class="protip-content">
+        <span class="protip-label">SPEED HACK</span>
+        <div class="protip-text">Don't overthink the design on round one. Get the structure live first, then iterate. <b>A live URL beats a "perfect" one stuck in your drafts.</b> Brands don't grade your design &mdash; they grade whether you took the time to make something at all.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 04 -->
+  <div class="section">
+    <div class="section-num">04 / KNOW YOUR PRICE</div>
+    <h2 class="section-title">Stop guessing. Charge what brands actually pay.</h2>
+    <p class="section-intro">The biggest mistake creators make is underpricing &mdash; and brands read low prices as low quality. Use this baseline. Adjust up for tight niches (finance, tech, B2B SaaS) and down for broader entertainment.</p>
+
+    <div class="rate-table">
+      <div class="rate-row head">
+        <div>Channel Size</div>
+        <div>30-Sec Mention</div>
+        <div>60-90 Sec Integration</div>
+        <div>Dedicated Video</div>
+      </div>
+      <div class="rate-row">
+        <div data-label="Channel Size"><b>1K &ndash; 10K subs</b></div>
+        <div data-label="30-Sec Mention">$150 &ndash; $500</div>
+        <div data-label="60-90 Sec">$500 &ndash; $1,500</div>
+        <div data-label="Dedicated">$1,000 &ndash; $3,000</div>
+      </div>
+      <div class="rate-row">
+        <div data-label="Channel Size"><b>10K &ndash; 50K subs</b></div>
+        <div data-label="30-Sec Mention">$500 &ndash; $1,500</div>
+        <div data-label="60-90 Sec">$1,500 &ndash; $4,000</div>
+        <div data-label="Dedicated">$3,000 &ndash; $8,000</div>
+      </div>
+      <div class="rate-row">
+        <div data-label="Channel Size"><b>50K &ndash; 250K subs</b></div>
+        <div data-label="30-Sec Mention">$1,500 &ndash; $4,000</div>
+        <div data-label="60-90 Sec">$4,000 &ndash; $10,000</div>
+        <div data-label="Dedicated">$8,000 &ndash; $25,000</div>
+      </div>
+      <div class="rate-row">
+        <div data-label="Channel Size"><b>250K+ subs</b></div>
+        <div data-label="30-Sec Mention">$4,000+</div>
+        <div data-label="60-90 Sec">$10,000+</div>
+        <div data-label="Dedicated">$25,000+</div>
+      </div>
+    </div>
+
+    <div class="protip">
+      <div class="protip-icon">&#128176;</div>
+      <div class="protip-content">
+        <span class="protip-label">THE CPM FORMULA</span>
+        <div class="protip-text">Quick math: <b>(Average views &divide; 1,000) &times; $20&ndash;30 CPM</b>. Average 30K views per video &times; $25 = $750. That's your floor for a 30-sec mention. Tech and finance niches go $40&ndash;60 CPM. Underpricing yourself signals you don't believe in your own audience.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 05 -->
+  <div class="section">
+    <div class="section-num">05 / FIND THE BRANDS</div>
+    <h2 class="section-title">Build the list before you write a single email.</h2>
+    <p class="section-intro">The deal isn't in the pitch &mdash; it's in the list. The right 30 brands beat a generic 300. We're using Claude to research, qualify, and prioritize before you ever open Gmail.</p>
+
+    
+    <div class="prompt-box">
+      <div class="prompt-header" onclick="togglePrompt(this)">
+        <div class="prompt-header-left">
+          <span class="prompt-tag">CLAUDE</span>
+          <span class="prompt-title">Brand Research Prompt &mdash; generate your hit list of 30 sponsors</span>
+        </div>
+        <span class="prompt-chevron">&#9662;</span>
+      </div>
+      <div class="prompt-body">
+        <div class="prompt-inner">
+          <div class="prompt-desc">Run this in Claude. You'll get a prioritized list of brands actively sponsoring creators in your niche, with the right angle for each.</div>
+          <div class="prompt-code">I run a YouTube channel in the [NICHE] space. My audience is [DEMO — e.g. men 25-45, US, interested in self-improvement, side hustles, fitness].
+
+Give me a list of 30 brands actively sponsoring YouTube creators in my space right now. For each brand, give me:
+
+1. Brand name
+2. Product category
+3. Why my audience would convert for them (one sentence)
+4. Whether they typically sponsor small/mid/large channels
+5. Best angle to lead with in cold outreach (what hook to use)
+6. Likely budget range per deal
+
+Prioritize brands that:
+- Have a history of sponsoring creators with under 100K subs
+- Sell products or services where my audience has clear buying intent
+- Aren't oversaturated in YouTube sponsorships
+
+Avoid VPN companies, mobile games, and shady financial products — I want long-term brand fit, not one-off cash grabs.
+
+Output as a numbered list ranked from highest priority to lowest.<button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+        </div>
+      </div>
+    </div>
+    
+
+    
+    <div class="prompt-box">
+      <div class="prompt-header" onclick="togglePrompt(this)">
+        <div class="prompt-header-left">
+          <span class="prompt-tag">CLAUDE</span>
+          <span class="prompt-title">Find the Right Contact Inside Each Brand</span>
+        </div>
+        <span class="prompt-chevron">&#9662;</span>
+      </div>
+      <div class="prompt-body">
+        <div class="prompt-inner">
+          <div class="prompt-desc">Once you have your 30 brands, run this on each one to find who to actually pitch. Don't waste a great email on info@brand.com.</div>
+          <div class="prompt-code">Find me the right person to contact at [BRAND NAME] for a YouTube sponsorship deal. Specifically:
+
+1. The job title to look for (usually one of: Influencer Marketing Manager, Brand Partnerships Lead, Creator Partnerships, Affiliate Marketing Manager, Growth Marketing).
+2. Likely LinkedIn search query I should use to find them.
+3. Most common email format that brand uses (e.g. firstname.lastname@brand.com or first@brand.com).
+4. Backup contacts at the brand if the primary person doesn't respond — usually 1-2 other titles to try.
+5. Any recent news, product launches, or campaigns from this brand I should reference in the email.
+
+Be specific. Don't give me generic info — actually research this brand.<button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+        </div>
+      </div>
+    </div>
+    
+
+    <div class="protip">
+      <div class="protip-icon">&#128269;</div>
+      <div class="protip-content">
+        <span class="protip-label">THE BRAND LIST RULE</span>
+        <div class="protip-text">Build a spreadsheet: Brand Name, Contact, Email, Recent Hook, Status, Date Sent, Follow-Up Date. Treat this like a sales pipeline. <b>The creators who get sponsorships consistently are the ones tracking everything.</b></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 06 -->
+  <div class="section">
+    <div class="section-num">06 / THE OUTREACH</div>
+    <h2 class="section-title">Cold emails that actually get replies.</h2>
+    <p class="section-intro">Expect a 3&ndash;5% reply rate on cold pitches. That means 20 well-researched emails = 1 conversation. Don't blast 200 templates. Send 20 personalized pitches, follow up twice, and the math works in your favor every time.</p>
+
+    <h3 style="font-family:'Syne',sans-serif; font-size:18px; font-weight:600; margin: 30px 0 14px;">The Email Sequence (3 emails, 7 days apart)</h3>
+
+    
+    <div class="prompt-box">
+      <div class="prompt-header" onclick="togglePrompt(this)">
+        <div class="prompt-header-left">
+          <span class="prompt-tag">EMAIL</span>
+          <span class="prompt-title">Email 1 &mdash; The Initial Pitch</span>
+        </div>
+        <span class="prompt-chevron">&#9662;</span>
+      </div>
+      <div class="prompt-body">
+        <div class="prompt-inner">
+          <div class="prompt-desc">Send Tuesday-Thursday, 10am-2pm in the recipient's timezone. Personalize the first line every time &mdash; that line is the difference between a reply and the trash folder.</div>
+          <div class="template">Subject: Quick idea — [BRAND NAME] × [YOUR CHANNEL] partnership
+
+Hi [FIRST NAME],
+
+Saw [BRAND] just [specific recent thing — launched X / partnered with Y / hit Z milestone] — congrats.
+
+I run [CHANNEL NAME], a YouTube channel for [SPECIFIC AUDIENCE]. We push [#] views per month with a [%] engagement rate — most of my audience falls right in [BRAND]'s target demo: [age range, interest, etc].
+
+The reason I'm reaching out: I've been [using/recommending] products like [BRAND]'s for a while, and I have a video coming up where it would fit naturally — not a forced read, an actual integration my audience would care about.
+
+Full stats, audience breakdown, and rate card here: [YOUR-SITE.COM]
+
+Worth a quick call this week or next?
+
+[YOUR NAME]
+[YOUR CHANNEL URL]<button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+        </div>
+      </div>
+    </div>
+    
+
+    
+    <div class="prompt-box">
+      <div class="prompt-header" onclick="togglePrompt(this)">
+        <div class="prompt-header-left">
+          <span class="prompt-tag">EMAIL</span>
+          <span class="prompt-title">Email 2 &mdash; The Follow-Up (Day 7)</span>
+        </div>
+        <span class="prompt-chevron">&#9662;</span>
+      </div>
+      <div class="prompt-body">
+        <div class="prompt-inner">
+          <div class="prompt-desc">Keep it short. Don't apologize. Don't beg. Just bump it back up and remind them what they're skipping past.</div>
+          <div class="template">Subject: Re: Quick idea — [BRAND NAME] × [YOUR CHANNEL] partnership
+
+Hey [FIRST NAME],
+
+Bumping this in case it got buried.
+
+Quick context if you don't have time to click through — [CHANNEL NAME], [#] subs, [#] monthly views, audience is [SPECIFIC DEMO]. My last 3 videos averaged [#] views in the first week.
+
+If now's not the right time, no worries — just let me know if I should circle back next quarter.
+
+[YOUR NAME]<button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+        </div>
+      </div>
+    </div>
+    
+
+    
+    <div class="prompt-box">
+      <div class="prompt-header" onclick="togglePrompt(this)">
+        <div class="prompt-header-left">
+          <span class="prompt-tag">EMAIL</span>
+          <span class="prompt-title">Email 3 &mdash; The Breakup Email (Day 14)</span>
+        </div>
+        <span class="prompt-chevron">&#9662;</span>
+      </div>
+      <div class="prompt-body">
+        <div class="prompt-inner">
+          <div class="prompt-desc">Counterintuitive but highly effective. The breakup email often gets the most replies because it removes the pressure. After this, move on.</div>
+          <div class="template">Subject: Last note — [BRAND] partnership
+
+[FIRST NAME] —
+
+Closing the loop here. I'll stop reaching out after this one.
+
+If the timing isn't right or partnerships aren't on your radar this quarter, all good. If there's someone else on the team I should be talking to, I'd appreciate the intro.
+
+Either way — wishing you guys a great rest of the year.
+
+[YOUR NAME]<button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+        </div>
+      </div>
+    </div>
+    
+
+    
+    <div class="prompt-box">
+      <div class="prompt-header" onclick="togglePrompt(this)">
+        <div class="prompt-header-left">
+          <span class="prompt-tag">EMAIL</span>
+          <span class="prompt-title">Negotiation Email &mdash; After they reply with an offer</span>
+        </div>
+        <span class="prompt-chevron">&#9662;</span>
+      </div>
+      <div class="prompt-body">
+        <div class="prompt-inner">
+          <div class="prompt-desc">Brands almost always lowball the first offer. Counter with confidence. The number you say first sets the ceiling for the negotiation.</div>
+          <div class="template">Subject: Re: Partnership terms
+
+Hi [FIRST NAME],
+
+Thanks for the offer. Quick thoughts:
+
+For a [type — integrated 60-sec read / dedicated video], my standard rate is $[YOUR ASK]. That includes:
+— Scripted integration approved by your team
+— One round of revisions
+— Analytics report 14 days post-publish (views, CTR on your link, engagement)
+— Promotion across my [Instagram/Twitter/etc] day-of release
+
+Happy to lock something in for [PROPOSED DATE]. If budget is the constraint, I'm open to building a 2-video package at a better effective rate. Let me know which direction works.
+
+[YOUR NAME]<button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+        </div>
+      </div>
+    </div>
+    
+
+    <h3 style="font-family:'Syne',sans-serif; font-size:18px; font-weight:600; margin: 36px 0 14px;">Claude Prompts for Outreach at Scale</h3>
+
+    
+    <div class="prompt-box">
+      <div class="prompt-header" onclick="togglePrompt(this)">
+        <div class="prompt-header-left">
+          <span class="prompt-tag">CLAUDE</span>
+          <span class="prompt-title">Personalize 3 Opening Lines Per Brand</span>
+        </div>
+        <span class="prompt-chevron">&#9662;</span>
+      </div>
+      <div class="prompt-body">
+        <div class="prompt-inner">
+          <div class="prompt-desc">Run this for every brand on your list. The opener is 80% of why someone replies &mdash; the rest of the email is the same.</div>
+          <div class="prompt-code">I'm writing a cold sponsorship pitch to [BRAND NAME]. Their main product is [PRODUCT]. They've recently [insert recent campaign / launch / news, or "I don't know — find one"].
+
+My channel covers [NICHE] for [AUDIENCE]. Average views per video: [#]. Engagement rate: [%].
+
+Write me 3 different opening lines for the pitch email. Each should:
+- Reference something specific and recent about the brand (not generic flattery)
+- Tie my audience to their target customer in one sentence
+- Avoid every cliche like "huge fan," "love what you're doing," "perfect fit"
+
+Make them sound like a busy creator wrote them, not a marketing agency. Short. Direct. Confident.<button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+        </div>
+      </div>
+    </div>
+    
+
+    
+    <div class="prompt-box">
+      <div class="prompt-header" onclick="togglePrompt(this)">
+        <div class="prompt-header-left">
+          <span class="prompt-tag">CLAUDE</span>
+          <span class="prompt-title">Batch Outreach &mdash; Write 10 Emails at Once</span>
+        </div>
+        <span class="prompt-chevron">&#9662;</span>
+      </div>
+      <div class="prompt-body">
+        <div class="prompt-inner">
+          <div class="prompt-desc">Have your list of 10 brands ready. Drop them in. Claude writes all 10 emails personalized, you copy-paste-send. 30 minutes of work = a week of outreach.</div>
+          <div class="prompt-code">Here are 10 brands I want to pitch this week:
+[paste list]
+
+For each one, write me a complete cold outreach email I can send. Each email should:
+- Be 100-150 words MAX
+- Open with something specific about that brand (a recent move, product, or campaign — not generic flattery)
+- Tie my channel/audience to their target customer in one sentence
+- Drop my sponsor site URL: [YOUR-SITE.COM]
+- End with a low-friction CTA — "worth a quick call?" or "open to chatting?"
+- Sound like a busy creator wrote it, not an agency
+
+Use my voice: confident, direct, no fluff, no hype words. Vary the openings so they don't all sound the same.
+
+My channel context:
+- Channel: [NAME]
+- Subs: [#]
+- Niche: [NICHE]
+- Audience: [DEMO]
+- Avg views: [#]<button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+        </div>
+      </div>
+    </div>
+    
+
+    <div class="protip">
+      <div class="protip-icon">&#9889;</div>
+      <div class="protip-content">
+        <span class="protip-label">THE SENDING RULE</span>
+        <div class="protip-text">Send between <b>10am and 2pm Tuesday through Thursday</b> in the recipient's timezone. Avoid Mondays (everyone's slammed) and Fridays (already checked out). And never send from gmail.com if you can help it &mdash; get a Google Workspace email at yourchannel.com for $7/month. It changes the deliverability game completely.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 07 -->
+  <div class="section">
+    <div class="section-num">07 / THE OBJECTIONS</div>
+    <h2 class="section-title">What brands will throw at you. And how to handle it.</h2>
+    <p class="section-intro">If you're getting replies but not closing, it's almost always one of these five objections. Memorize the comebacks &mdash; or paste them straight from here.</p>
+
+    <div class="obj-grid">
+      <div class="obj">
+        <div class="obj-q">Your channel is too small.</div>
+        <div class="obj-a"><b>Comeback:</b> "My channel is small but my engagement rate is [X]% &mdash; double the average for [niche]. My audience converts because they're not casual viewers, they're subscribers who DM me asking which products I use. Happy to show you our last sponsor's CTR data."</div>
+      </div>
+      <div class="obj">
+        <div class="obj-q">We only work with creators who have 100K+ subs.</div>
+        <div class="obj-a"><b>Comeback:</b> "That makes sense for awareness plays, but for direct-response sponsorships, smaller channels are outperforming bigger ones because the audience trust is higher. I'd love to do a small pilot integration &mdash; if it doesn't convert, you've lost a fraction of what a 100K-sub creator costs."</div>
+      </div>
+      <div class="obj">
+        <div class="obj-q">Can you do this for free product?</div>
+        <div class="obj-a"><b>Comeback:</b> "I don't accept free product as payment &mdash; my time and audience attention have a real cost. I'd rather build a long-term paid partnership than a one-off gifted post. Happy to send my media kit if you want to discuss a sponsored integration."</div>
+      </div>
+      <div class="obj">
+        <div class="obj-q">Your rate is too high.</div>
+        <div class="obj-a"><b>Comeback:</b> "I get it. Here's what I can offer: a 2- or 3-video package at a lower effective rate, or I can scale the deliverable down (shorter integration). What does your budget look like and I'll show you what we can build inside it."</div>
+      </div>
+      <div class="obj">
+        <div class="obj-q">We need exclusivity for 6 months.</div>
+        <div class="obj-a"><b>Comeback:</b> "Exclusivity is on the table but it has to be priced for it. My standard rate is for non-exclusive. For 6-month category exclusivity, that's a 2.5&times; multiplier. Want me to send a revised quote?"</div>
+      </div>
+      <div class="obj">
+        <div class="obj-q">Can you send us a draft script for approval?</div>
+        <div class="obj-a"><b>Comeback:</b> "Absolutely. Standard process: I write the integration in my voice (this is critical &mdash; my audience can tell when a script wasn't written by me), you get one round of revisions on accuracy, and we lock it before recording. I'll send the draft within 48 hours of contract signing."</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 08 -->
+  <div class="section">
+    <div class="section-num">08 / THE 30-DAY PLAN</div>
+    <h2 class="section-title">Your roadmap to first deal closed.</h2>
+    <p class="section-intro">Don't try to do all of this on day one. Here's the week-by-week sequence that gets you from zero to first contract signed in 30 days.</p>
+
+    <div class="steps-row">
+      <div class="step">
+        <div class="step-num">WEEK 01</div>
+        <div class="step-icon">&#127959;</div>
+        <div class="step-title">The Foundation</div>
+        <div class="step-desc">Build your Base44 sponsor site. Pull current stats from YouTube Studio. Set up your pipeline spreadsheet. Get a yourchannel.com Google Workspace email.</div>
+        <span class="step-tag">SETUP</span>
+      </div>
+      <div class="step">
+        <div class="step-num">WEEK 02</div>
+        <div class="step-icon">&#128269;</div>
+        <div class="step-title">The List</div>
+        <div class="step-desc">Run the Claude brand research prompt. Build your 30-brand hit list. Find the right contact at each using LinkedIn + the contact-finder prompt.</div>
+        <span class="step-tag">RESEARCH</span>
+      </div>
+      <div class="step">
+        <div class="step-num">WEEK 03</div>
+        <div class="step-icon">&#128231;</div>
+        <div class="step-title">The Pitches</div>
+        <div class="step-desc">Send 20 personalized cold emails. Use the batch prompt to write them in 30 minutes. Track everything. Reply rate target: 3&ndash;5%.</div>
+        <span class="step-tag">OUTREACH</span>
+      </div>
+      <div class="step">
+        <div class="step-num">WEEK 04</div>
+        <div class="step-icon">&#129297;</div>
+        <div class="step-title">The Closes</div>
+        <div class="step-desc">Send follow-ups to non-responders. Take the calls. Use the negotiation script. Send contracts. Get the deposit. Bank your first deal.</div>
+        <span class="step-tag">CLOSE</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MISSION -->
+  <div class="mission">
+    <h2 class="mission-title">Your channel is your product.<br>Your website is your storefront.<br>Build it. Today.</h2>
+    <p class="mission-text">The creators landing $5K, $10K, $25K deals aren't smarter or more talented than you. They just put a website up and pitched. That's the entire difference. We're going to build yours live on this call. Let's go.</p>
+    <a href="https://base44.pxf.io/c/3794883/2477538/25619?subId1=justin&trafcat=hp" class="base44-cta" target="_blank" rel="noopener" style="margin: 0 auto;">
+      Start Building Free &rarr;
+    </a>
+  </div>
+
+</div>
+
+<script>
+  function togglePrompt(headerEl) {
+    headerEl.parentElement.classList.toggle('open');
+  }
+  function copyCode(btn) {
+    const code = btn.parentElement.querySelector('.prompt-code, .template');
+    const txt = code ? code.innerText : '';
+    navigator.clipboard.writeText(txt).then(() => {
+      const orig = btn.innerText;
+      btn.innerText = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.innerText = orig; btn.classList.remove('copied'); }, 1500);
+    });
+  }
+</script>
+</body>
+</html>
